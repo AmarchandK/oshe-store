@@ -27,8 +27,8 @@ accounts (monthly revenue, cost of goods, expenses, profit, CSV export), setting
 
 ## Status
 - [x] Supabase schema, security, seed
-- [ ] Frontend shop
-- [ ] Admin
-- [ ] Local test
-- [ ] GitHub repo + Pages deploy
-- [ ] SETUP notes for owner
+- [x] Frontend shop
+- [x] Admin
+- [x] Local test
+- [x] GitHub repo + Pages deploy
+- [x] SETUP notes for owner
