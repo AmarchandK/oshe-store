@@ -231,3 +231,9 @@ code{background:var(--sand2);padding:1px 6px;border-radius:6px}
   .form-grid{grid-template-columns:1fr}
   .specs{grid-template-columns:1fr 1fr}
 }
+@media (max-width:600px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card-body{padding:10px 12px 14px}
+  .card-name{font-size:14px}
+  .section{padding:32px 16px}
+}

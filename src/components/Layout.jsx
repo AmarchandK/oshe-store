@@ -1,9 +1,8 @@
-import { useState } from 'react'
-import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useStore } from '../lib/store'
 import { BagIcon, MenuIcon, CloseIcon, InstaIcon, WhatsAppIcon } from './Icons'
 import { waLink } from '../lib/format'
-import { useEffect } from 'react'
 
 export default function Layout() {
   const { count, settings } = useStore()
@@ -32,7 +31,10 @@ export default function Layout() {
             <span>OSHE</span>
           </Link>
           <nav className={'nav' + (open ? ' open' : '')} aria-label="Main">
-            {nav.map(([to, label]) => <NavLink key={to} to={to} end>{label}</NavLink>)}
+            {nav.map(([to, label]) => {
+              const here = loc.pathname + (loc.search || '')
+              return <Link key={to} to={to} className={here === to.replace(/%20/g, ' ') || here === to ? 'active' : ''} aria-current={here === to ? 'page' : undefined}>{label}</Link>
+            })}
           </nav>
           <Link to="/bag" className="icon-btn bag-btn" aria-label={`Your bag, ${count} items`}>
             <BagIcon />{count > 0 && <span className="badge">{count}</span>}
