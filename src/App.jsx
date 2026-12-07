@@ -1,18 +1,30 @@
 import { lazy, Suspense } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { StoreProvider } from './lib/store'
+
+// After a new deploy, an open tab may ask for an admin file that no longer exists.
+// Reload once to pick up the new version instead of showing a blank page.
+const lazyPage = (load) => lazy(() => load().catch((err) => {
+  const last = Number(sessionStorage.getItem('oshe-reloaded') || 0)
+  if (Date.now() - last > 10000) {
+    sessionStorage.setItem('oshe-reloaded', String(Date.now()))
+    window.location.reload()
+    return new Promise(() => {})
+  }
+  throw err
+}))
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import Shop from './pages/Shop'
 import Product from './pages/Product'
 import Bag from './pages/Bag'
 import { About, HowToOrder, Shipping, Returns, Privacy, Terms, NotFound } from './pages/Info'
-const AdminApp = lazy(() => import('./admin/AdminApp'))
-const Dashboard = lazy(() => import('./admin/Dashboard'))
-const Orders = lazy(() => import('./admin/Orders'))
-const Products = lazy(() => import('./admin/Products'))
-const Accounts = lazy(() => import('./admin/Accounts'))
-const Settings = lazy(() => import('./admin/Settings'))
+const AdminApp = lazyPage(() => import('./admin/AdminApp'))
+const Dashboard = lazyPage(() => import('./admin/Dashboard'))
+const Orders = lazyPage(() => import('./admin/Orders'))
+const Products = lazyPage(() => import('./admin/Products'))
+const Accounts = lazyPage(() => import('./admin/Accounts'))
+const Settings = lazyPage(() => import('./admin/Settings'))
 
 export default function App() {
   return (
