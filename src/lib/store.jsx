@@ -4,7 +4,7 @@ import { supabase } from './supabase'
 const StoreContext = createContext(null)
 const BAG_KEY = 'oshe-bag-v1'
 
-const DEFAULT_SETTINGS = { whatsapp_number: '', upi_id: '', delivery_kerala: 79, delivery_india: 99, free_above: 2999, announcement: '', instagram: '' }
+const DEFAULT_SETTINGS = { whatsapp_number: '', upi_id: '', delivery_kerala: 79, delivery_india: 99, free_above: 2999, announcement: '', instagram: '', contact_name: '', contact_email: '', contact_phone: '', business_address: '', business_hours: '' }
 
 export function StoreProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)

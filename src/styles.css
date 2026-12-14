@@ -237,3 +237,7 @@ code{background:var(--sand2);padding:1px 6px;border-radius:6px}
   .card-name{font-size:14px}
   .section{padding:32px 16px}
 }
+.contact-list{display:grid;grid-template-columns:max-content 1fr;gap:10px 24px;margin:24px 0;padding:20px 24px;background:var(--sand2);border-radius:12px}
+.contact-list dt{font-weight:600;color:var(--rose-dark)}
+.contact-list dd{margin:0}
+@media (max-width:600px){.contact-list{grid-template-columns:1fr;gap:2px}.contact-list dd{margin-bottom:10px}}

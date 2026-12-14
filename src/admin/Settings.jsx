@@ -12,6 +12,7 @@ export default function Settings() {
     e.preventDefault(); setMsg('')
     const { id, updated_at, ...row } = f
     row.whatsapp_number = row.whatsapp_number.replace(/\D/g, '')
+    row.contact_phone = row.contact_phone.replace(/\D/g, '')
     const { error } = await supabase.from('settings').update(row).eq('id', 1)
     setMsg(error ? error.message : 'Saved. The shop uses these right away.')
   }
@@ -28,6 +29,15 @@ export default function Settings() {
         </div>
         <label>Free delivery above (₹)<input type="number" min="0" value={f.free_above} onChange={set('free_above', true)} /></label>
         <label>Announcement bar (top of the shop; leave empty to hide)<input value={f.announcement || ''} onChange={set('announcement')} /></label>
+        <h2 style={{ marginTop: 8 }}>Contact us page</h2>
+        <p className="small muted">Shown on the shop's Contact us page. Razorpay checks this page, so use the same name and address as your PAN / KYC.</p>
+        <label>Owner's full name (as on PAN)<input value={f.contact_name} onChange={set('contact_name')} /></label>
+        <div className="two">
+          <label>Phone (leave empty to use the WhatsApp number)<input value={f.contact_phone} onChange={set('contact_phone')} inputMode="tel" placeholder="919876543210" /></label>
+          <label>Email<input type="email" value={f.contact_email} onChange={set('contact_email')} placeholder="hello@oshe.in" /></label>
+        </div>
+        <label>Business address<textarea rows="3" value={f.business_address} onChange={set('business_address')} placeholder={"House name, street\nCity, District, Kerala – PIN"} /></label>
+        <label>Hours<input value={f.business_hours} onChange={set('business_hours')} /></label>
         <label>Instagram link<input type="url" value={f.instagram || ''} onChange={set('instagram')} placeholder="https://www.instagram.com/yourhandle" /></label>
       </div>
       {msg && <p className="small" role="status">{msg}</p>}

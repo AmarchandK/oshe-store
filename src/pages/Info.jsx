@@ -82,6 +82,27 @@ export function Terms() {
   )
 }
 
+export function Contact() {
+  const { settings: s } = useStore()
+  const phone = s.contact_phone || s.whatsapp_number
+  const shownPhone = phone ? '+' + phone.replace(/\D/g, '').replace(/^(91)(\d{5})(\d{5})$/, '$1 $2 $3') : ''
+  return (
+    <Page title="Contact us">
+      <p>We are a small team and we reply to every message ourselves, usually within a few hours.</p>
+      <dl className="contact-list">
+        {s.contact_name && <><dt>Business</dt><dd>OSHE{` (owned by ${s.contact_name})`}</dd></>}
+        {phone && <><dt>Phone &amp; WhatsApp</dt><dd><a className="link" href={`tel:+${phone.replace(/\D/g, '')}`}>{shownPhone}</a></dd></>}
+        {s.contact_email && <><dt>Email</dt><dd><a className="link" href={`mailto:${s.contact_email}`}>{s.contact_email}</a></dd></>}
+        {s.business_address && <><dt>Address</dt><dd style={{ whiteSpace: 'pre-line' }}>{s.business_address}</dd></>}
+        {s.business_hours && <><dt>Hours</dt><dd>{s.business_hours}</dd></>}
+        {s.instagram && <><dt>Instagram</dt><dd><a className="link" href={s.instagram} target="_blank" rel="noreferrer">{s.instagram.replace(/^https?:\/\/(www\.)?/, '')}</a></dd></>}
+      </dl>
+      {s.whatsapp_number && <p><a className="btn btn-wa" href={waLink(s.whatsapp_number, 'Hi OSHE! I have a question.')} target="_blank" rel="noreferrer">Chat on WhatsApp</a></p>}
+      <p className="small muted">For orders, exchanges and returns, see our <Link to="/shipping" className="link">shipping</Link> and <Link to="/returns" className="link">exchange &amp; returns</Link> policies.</p>
+    </Page>
+  )
+}
+
 export function NotFound() {
   return <Page title="Page not found"><p><Link to="/" className="link">Go to the home page</Link></p></Page>
 }

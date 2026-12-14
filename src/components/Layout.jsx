@@ -65,6 +65,7 @@ export default function Layout() {
             <Link to="/shipping">Shipping</Link>
             <Link to="/returns">Exchange &amp; returns</Link>
             <Link to="/about">About OSHE</Link>
+            <Link to="/contact">Contact us</Link>
           </div>
           <div>
             <p className="footer-h">Legal</p>
