@@ -19,6 +19,7 @@ import Shop from './pages/Shop'
 import Product from './pages/Product'
 import Bag from './pages/Bag'
 import { About, HowToOrder, Shipping, Returns, Privacy, Terms, Contact, NotFound } from './pages/Info'
+const Pay = lazyPage(() => import('./pages/Pay'))
 const AdminApp = lazyPage(() => import('./admin/AdminApp'))
 const Dashboard = lazyPage(() => import('./admin/Dashboard'))
 const Orders = lazyPage(() => import('./admin/Orders'))
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="privacy" element={<Privacy />} />
             <Route path="terms" element={<Terms />} />
             <Route path="contact" element={<Contact />} />
+            <Route path="pay/:token" element={<Pay />} />
             <Route path="*" element={<NotFound />} />
           </Route>
           <Route path="admin" element={<AdminApp />}>

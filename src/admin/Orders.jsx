@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useStore } from '../lib/store'
-import { rupees, waLink } from '../lib/format'
+import { rupees, waLink, siteUrl } from '../lib/format'
 
 const STATUSES = ['new', 'confirmed', 'paid', 'shipped', 'delivered', 'cancelled']
 
@@ -63,9 +63,10 @@ function OrderDetail({ o, onSaved }) {
   }
 
   const first = o.customer_name.split(' ')[0]
+  const payUrl = `${siteUrl()}#/pay/${o.pay_token}`
   const items = o.items.map((i) => `• ${i.code} – ${i.name} × ${i.qty}`).join('\n')
   const templates = {
-    'Confirm + payment': `Hi ${first}! 😊 Your OSHE order #${o.order_no} is available:\n${items}\n\nTotal: ${rupees(o.total)} (incl. delivery)\n${settings.upi_id ? `Please pay by UPI to: ${settings.upi_id}` : 'Payment link: '}\nSend a screenshot after paying and we will ship within 1–2 days.`,
+    'Confirm + payment': `Hi ${first}! 😊 Your OSHE order #${o.order_no} is available:\n${items}\n\nTotal: ${rupees(o.total)} (incl. delivery)\n${settings.upi_id ? `Pay here by GPay / PhonePe / any UPI app:\n${payUrl}` : 'Payment link: '}\nSend a screenshot after paying and we will ship within 1–2 days.`,
     'Payment received': `Thank you ${first}! Payment received for order #${o.order_no}. We will pack and ship within 1–2 days. 🌸`,
     'Shipped': `Hi ${first}, your OSHE order #${o.order_no} is on its way! 🚚\nTracking: ${f.tracking || '[tracking number]'}\nPlease record an unboxing video when it arrives. Hope you love it!`,
     'Sold out': `Hi ${first}, so sorry, ${o.items.filter((i) => !i.in_stock).map((i) => i.code).join(', ') || '[code]'} just sold out. Would you like to see similar colours? We can send options here.`,
@@ -99,6 +100,10 @@ function OrderDetail({ o, onSaved }) {
           <a key={label} className="btn btn-wa small" target="_blank" rel="noreferrer" href={waLink(o.phone.replace(/\D/g, '').length === 10 ? '91' + o.phone.replace(/\D/g, '') : o.phone, text)}>{label}</a>
         ))}
       </div>
+      <p className="small" style={{ marginTop: 12 }}>
+        <b>Payment page:</b> <a className="link" href={payUrl} target="_blank" rel="noreferrer">open</a>
+        {' · '}<button type="button" className="link" style={{ background: 'none', border: 0, padding: 0, cursor: 'pointer' }} onClick={() => navigator.clipboard?.writeText(payUrl)}>copy link</button>
+      </p>
     </div>
   )
 }

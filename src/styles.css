@@ -241,3 +241,16 @@ code{background:var(--sand2);padding:1px 6px;border-radius:6px}
 .contact-list dt{font-weight:600;color:var(--rose-dark)}
 .contact-list dd{margin:0}
 @media (max-width:600px){.contact-list{grid-template-columns:1fr;gap:2px}.contact-list dd{margin-bottom:10px}}
+.pay{max-width:520px}
+.pay-summary{background:var(--sand2);border-radius:14px;padding:16px 18px;margin:18px 0 22px}
+.pay-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.pay-total{border-top:1px solid #D6C7B5;margin-top:6px;padding-top:10px;font-weight:600;font-size:19px}
+.pay-apps{text-align:center;margin:8px 0 20px}
+.pay-qr{text-align:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px}
+.pay-qr img{display:block;margin:0 auto 6px;width:240px;height:240px}
+.pay-copy{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 10px 16px;margin-bottom:10px}
+.pay-copy div{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.pay-h{font-size:24px;margin:26px 0 4px}
+.pay-note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+.pay-note.ok{border-color:#9DBFA8;background:#EEF5F0}
+.btn-block{display:flex;width:100%;justify-content:center}
