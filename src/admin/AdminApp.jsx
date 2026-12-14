@@ -58,7 +58,8 @@ function Login() {
   async function submit(e) {
     e.preventDefault(); setMsg(''); setBusy(true)
     const fn = mode === 'in' ? supabase.auth.signInWithPassword : supabase.auth.signUp
-    const { data, error } = await fn.call(supabase.auth, { email, password })
+    const options = mode === 'up' ? { emailRedirectTo: window.location.origin + window.location.pathname } : undefined
+    const { data, error } = await fn.call(supabase.auth, { email, password, options })
     setBusy(false)
     if (error) setMsg(error.message)
     else if (mode === 'up' && !data.session) setMsg('Account created. Check your email and click the confirmation link, then sign in here.')
