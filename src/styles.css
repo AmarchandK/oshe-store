@@ -92,8 +92,8 @@ p{margin:0 0 .6em}
 .band h2{color:#F3E6D8}
 .steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .steps li{display:flex;gap:14px;align-items:flex-start}
-.steps span{flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid var(--rose);color:#E2B08F;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px}
-.steps p{color:#D9C9B8}.steps b{color:#F3E6D8}
+.steps span{flex:0 0 40px;height:40px;border-radius:50%;border:1.5px solid var(--rose);color:#E2B08F;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;font-weight:600;line-height:1;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
+.steps p{color:#D9C9B8;margin:8px 0 0}.steps b{color:#F3E6D8}
 .why{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
 .why div{display:flex;gap:12px;color:var(--rose-dark)}
 .why p{color:var(--ink)}
