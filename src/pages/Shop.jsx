@@ -30,7 +30,7 @@ export default function Shop() {
 
   return (
     <div className="wrap section">
-      <div className="section-head"><h1 className="page-title">{fabric || 'All sarees'}</h1><p className="muted">{list.length} sarees</p></div>
+      <div className="section-head"><h1 className="page-title">{fabric || 'All sarees'}</h1><p className="muted">{loading ? '' : `${list.length} saree${list.length === 1 ? '' : 's'}`}</p></div>
       <div className="filters">
         <div className="chips" role="group" aria-label="Fabric">
           <button className={'chip' + (!fabric ? ' on' : '')} onClick={() => pick('')}>All</button>
@@ -53,8 +53,7 @@ export default function Shop() {
         : error && !products.length ? <EmptyState title="Couldn't load sarees" text="Check your internet connection and try again." action="Try again" onAction={retry} />
         : products.length === 0 ? <EmptyState title="The racks are empty right now" text="New sarees are being picked. Message us on WhatsApp to hear first." action="Back to home" to="/" />
         : list.length === 0 ? <EmptyState title={q.trim() ? `No saree matches “${q.trim()}”` : inStock ? 'Everything here is sold out' : 'Nothing on this rack yet'} text="Try another fabric, or clear the filters." action="Clear filters" onAction={() => { setQ(''); setInStock(false); setParams({}) }} />
-        : <><p className="muted small result-count">{list.length} saree{list.length === 1 ? '' : 's'}</p>
-            <div className="grid">{list.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}</div></>}
+        : <div className="grid">{list.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}</div>}
     </div>
   )
 }

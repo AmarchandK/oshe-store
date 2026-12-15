@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { useStore } from '../lib/store'
+import { useStore, useProducts } from '../lib/store'
 import { BagIcon, MenuIcon, CloseIcon, InstaIcon, WhatsAppIcon } from './Icons'
 import { waLink } from '../lib/format'
 
@@ -29,13 +29,13 @@ export default function Layout() {
     return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
   }, [])
 
-  const nav = [
-    ['/shop', 'Shop all'],
-    ['/shop?fabric=Kanji%20Cotton', 'Kanji Cotton'],
-    ['/shop?fabric=Narayanpet%20Pattu', 'Narayanpet'],
-    ['/shop?fabric=Tissue%20Silk', 'Tissue Silk'],
-    ['/how-to-order', 'How to order'],
-  ]
+  // Menu shows only fabrics that have sarees right now (most first), so no link leads to an empty rack.
+  const { products } = useProducts()
+  const counts = {}
+  products.forEach((p) => { counts[p.fabric] = (counts[p.fabric] || 0) + 1 })
+  const fabricLinks = Object.keys(counts).sort((a, b) => counts[b] - counts[a]).slice(0, 3)
+    .map((f) => ['/shop?fabric=' + encodeURIComponent(f), f.replace(/ Pattu$/, '')])
+  const nav = [['/shop', 'Shop all'], ...fabricLinks, ['/how-to-order', 'How to order']]
 
   return (
     <div className="site">
@@ -76,9 +76,7 @@ export default function Layout() {
           <div>
             <p className="footer-h">Shop</p>
             <Link to="/shop">All sarees</Link>
-            <Link to="/shop?fabric=Kanji%20Cotton">Kanji Cotton</Link>
-            <Link to="/shop?fabric=Narayanpet%20Pattu">Narayanpet Pattu</Link>
-            <Link to="/shop?fabric=Tissue%20Silk">Tissue Silk</Link>
+            {fabricLinks.map(([to]) => <Link key={to} to={to}>{decodeURIComponent(to.split('=')[1])}</Link>)}
           </div>
           <div>
             <p className="footer-h">Help</p>

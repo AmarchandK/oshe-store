@@ -79,6 +79,7 @@ Please confirm availability and send the payment details.`
               <div className="bag-info">
                 <Link to={`/saree/${encodeURIComponent(i.code)}`} className="bag-name">{i.name}</Link>
                 <p className="muted small">Code {i.code} · {rupees(i.price)}</p>
+                <p className="bag-line bag-line-inline">{rupees(i.price * i.qty)}</p>
                 <div className="qty">
                   <button aria-label={`Fewer ${i.code}`} onClick={() => setQty(i.code, i.qty - 1)}>−</button>
                   <span aria-live="polite">{i.qty}</span>

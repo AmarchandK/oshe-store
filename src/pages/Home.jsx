@@ -22,7 +22,7 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-copy" data-reveal>
             <p className="eyebrow">Handloom · Kerala</p>
-            <h1>Sarees for every day,<br />not just the wedding.</h1>
+            <h1>Sarees for every day, <br />not just the wedding.</h1>
             <p className="lead">Kanji cotton, Narayanpet and tissue silk, picked one by one. Order in a minute on WhatsApp.</p>
             <div className="hero-cta">
               <Link to="/shop" className="btn btn-primary">Shop the collection</Link>
@@ -30,7 +30,7 @@ export default function Home() {
             </div>
             <p className="hero-tag"><em>Drape Confidence.</em></p>
           </div>
-          <div className="hero-art" aria-hidden="true">
+          <div className={`hero-art n${heroImgs.length || 3}`} aria-hidden="true">
             {heroImgs.length ? heroImgs.map((p, i) => <FadeImg key={p.code} className={'hero-img h' + i} src={imageUrl(p.images?.[0])} alt="" />)
               : [0, 1, 2].map((i) => <div key={i} className={'hero-img skel h' + i} />)}
           </div>
@@ -47,7 +47,7 @@ export default function Home() {
               : fabrics.map((f, i) => (
                 <Link key={f.fabric} to={`/shop?fabric=${encodeURIComponent(f.fabric)}`} className="fabric-card" data-reveal style={{ '--i': i % 4 }}>
                   <FadeImg src={imageUrl(f.image)} alt="" loading="lazy" />
-                  <div className="fabric-label"><p className="fabric-name">{f.fabric}</p><p>{f.count} sarees · from {rupees(f.from)}</p></div>
+                  <div className="fabric-label"><p className="fabric-name">{f.fabric}</p><p>{f.count} saree{f.count === 1 ? '' : 's'} · from {rupees(f.from)}</p></div>
                 </Link>
               ))}
           </div>
