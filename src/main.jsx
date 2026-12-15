@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './styles.css'
 import App from './App.jsx'
 import { startReveal } from './lib/reveal'
+import { startRipple } from './lib/ripple'
 import { supabase } from './lib/supabase'
 
 // Email links (sign-up confirmation, password reset) come back as
@@ -35,4 +36,5 @@ takeAuthFromLink().finally(() => {
   createRoot(document.getElementById('root')).render(<StrictMode><App /></StrictMode>)
   setTimeout(hideSplash, 50)
   startReveal()
+  startRipple()
 })

@@ -389,3 +389,21 @@ html{scroll-behavior:smooth}
   .bag-line-inline{display:block;margin:2px 0 8px}
   .qty{flex-wrap:wrap}
 }
+
+/* ---------- Click / tap effect in the OSHE colours ---------- */
+*{-webkit-tap-highlight-color:transparent}
+.ripple-host{position:relative}
+.ripple-clip{overflow:hidden;isolation:isolate}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(226,176,143,.55) 0%,rgba(185,120,90,.28) 40%,rgba(185,120,90,0) 70%);transform:scale(0);animation:ripple .6s cubic-bezier(.2,.7,.2,1) forwards}
+.btn-primary .ripple,.btn-wa .ripple,.chip.on .ripple,.quick-add.on .ripple,.admin-side .ripple,.to-top .ripple{background:radial-gradient(circle,rgba(255,240,228,.5) 0%,rgba(255,240,228,.2) 40%,rgba(255,240,228,0) 70%)}
+.ripple.calm{animation:rippleCalm .5s ease forwards;transform:scale(1)}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+@keyframes rippleCalm{from{opacity:1}to{opacity:0}}
+button:active,.btn:active,.chip:active,.icon-btn:active,.quick-add:active,.rail-arrow:active{transform:scale(.97)}
+.card:active{transform:scale(.99)}
+.btn,.chip,.icon-btn,.rail-arrow{transition:background .15s,color .15s,transform .12s ease}
+.icon-btn:hover,.rail-arrow:hover{background:var(--sand2)}
+.icon-btn:active{background:#EBD8C6}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:var(--rose)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+::selection{background:#E9CBB4;color:var(--noir)}
