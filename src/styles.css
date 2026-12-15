@@ -393,12 +393,18 @@ html{scroll-behavior:smooth}
 /* ---------- Click / tap effect in the OSHE colours ---------- */
 *{-webkit-tap-highlight-color:transparent}
 .ripple-host{position:relative}
-.ripple-clip{overflow:hidden;isolation:isolate}
-.ripple{position:absolute;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,rgba(226,176,143,.55) 0%,rgba(185,120,90,.28) 40%,rgba(185,120,90,0) 70%);transform:scale(0);animation:ripple .6s cubic-bezier(.2,.7,.2,1) forwards}
-.btn-primary .ripple,.btn-wa .ripple,.chip.on .ripple,.quick-add.on .ripple,.admin-side .ripple,.to-top .ripple{background:radial-gradient(circle,rgba(255,240,228,.5) 0%,rgba(255,240,228,.2) 40%,rgba(255,240,228,0) 70%)}
+.ripple-iso{isolation:isolate}
+.press-ring{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border:1.5px solid var(--rose);box-shadow:0 0 0 3px rgba(226,176,143,.28);animation:ring .65s ease forwards}
+.press-ring.stadium{inset:-6px -12px;border-radius:999px}
+.btn-primary .press-ring,.btn-wa .press-ring,.chip.on .press-ring,.quick-add.on .press-ring,.admin-side .press-ring,.to-top .press-ring,.footer .press-ring,.band .press-ring{border-color:#F3D9C4;box-shadow:0 0 0 3px rgba(243,217,196,.22)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(226,176,143,.55) 0%,rgba(185,120,90,.28) 40%,rgba(185,120,90,0) 70%);transform:scale(0);animation:ripple .6s cubic-bezier(.2,.7,.2,1) forwards}
+.btn-primary .ripple,.btn-wa .ripple,.chip.on .ripple,.quick-add.on .ripple,.admin-side .ripple,.to-top .ripple,.footer .ripple{background:radial-gradient(circle,rgba(255,240,228,.5) 0%,rgba(255,240,228,.2) 40%,rgba(255,240,228,0) 70%)}
 .ripple.calm{animation:rippleCalm .5s ease forwards;transform:scale(1)}
+.press-ring.calm{animation:ringCalm .6s ease forwards}
 @keyframes ripple{to{transform:scale(1);opacity:0}}
 @keyframes rippleCalm{from{opacity:1}to{opacity:0}}
+@keyframes ring{0%{opacity:0;transform:scale(.94)}20%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.03)}}
+@keyframes ringCalm{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
 button:active,.btn:active,.chip:active,.icon-btn:active,.quick-add:active,.rail-arrow:active{transform:scale(.97)}
 .card:active{transform:scale(.99)}
 .btn,.chip,.icon-btn,.rail-arrow{transition:background .15s,color .15s,transform .12s ease}
@@ -407,3 +413,4 @@ button:active,.btn:active,.chip:active,.icon-btn:active,.quick-add:active,.rail-
 input:focus,select:focus,textarea:focus{outline:2px solid var(--rose);outline-offset:1px;border-color:var(--rose)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 ::selection{background:#E9CBB4;color:var(--noir)}
+.card>.press-ring,.fabric-card>.press-ring,.thumbs .press-ring{z-index:3}
