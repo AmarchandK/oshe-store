@@ -8,7 +8,26 @@ export default function Layout() {
   const { count, settings } = useStore()
   const [open, setOpen] = useState(false)
   const loc = useLocation()
-  useEffect(() => { setOpen(false); window.scrollTo(0, 0) }, [loc.pathname, loc.search])
+  const [scrolled, setScrolled] = useState(false)
+  const [showTop, setShowTop] = useState(false)
+  const [progress, setProgress] = useState(false)
+  useEffect(() => {
+    setOpen(false)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    setProgress(true)
+    const t = setTimeout(() => setProgress(false), 600)
+    return () => clearTimeout(t)
+  }, [loc.pathname, loc.search])
+  useEffect(() => {
+    let raf = 0
+    const onScroll = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => { setScrolled(window.scrollY > 8); setShowTop(window.scrollY > 900) })
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf) }
+  }, [])
 
   const nav = [
     ['/shop', 'Shop all'],
@@ -20,8 +39,9 @@ export default function Layout() {
 
   return (
     <div className="site">
+      <div className={'route-bar' + (progress ? ' go' : '')} aria-hidden="true" />
       {settings.announcement && <div className="announce">{settings.announcement}</div>}
-      <header className="header">
+      <header className={'header' + (scrolled ? ' scrolled' : '')}>
         <div className="wrap header-row">
           <button className="icon-btn only-mobile" aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
             {open ? <CloseIcon /> : <MenuIcon />}
@@ -41,7 +61,8 @@ export default function Layout() {
           </Link>
         </div>
       </header>
-      <main><Outlet /></main>
+      <main><div className="page-enter" key={loc.pathname}><Outlet /></div></main>
+      <button type="button" className={'to-top' + (showTop ? ' show' : '')} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" tabIndex={showTop ? 0 : -1}>↑</button>
       <footer className="footer">
         <div className="wrap footer-grid">
           <div>

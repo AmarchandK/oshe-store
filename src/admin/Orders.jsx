@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import EmptyState from '../components/Hanger'
+import { ThreadLoader } from '../components/Loading'
 import { useSearchParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useStore } from '../lib/store'
@@ -27,7 +29,7 @@ export default function Orders() {
         <button className={'chip' + (!status ? ' on' : '')} onClick={() => setParams({})}>All</button>
         {STATUSES.map((s) => <button key={s} className={'chip' + (status === s ? ' on' : '')} onClick={() => setParams({ status: s })}>{s}</button>)}
       </div>
-      {!rows ? <p className="muted">Loading…</p> : rows.length === 0 ? <p className="muted">No orders here yet.</p> : (
+      {!rows ? <ThreadLoader label="Loading orders" /> : rows.length === 0 ? <EmptyState small title="No orders here yet" text="When customers order on the website, they appear here." /> : (
         <div className="order-list">
           {rows.map((o) => (
             <div key={o.id} className="panel order">

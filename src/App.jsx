@@ -1,4 +1,5 @@
 import { lazy, Suspense } from 'react'
+import { ThreadLoader } from './components/Loading'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import { StoreProvider } from './lib/store'
 
@@ -31,7 +32,7 @@ export default function App() {
   return (
     <StoreProvider>
       <HashRouter>
-        <Suspense fallback={<p className="wrap section muted">Loading…</p>}>
+        <Suspense fallback={<ThreadLoader />}>
         <Routes>
           <Route element={<Layout />}>
             <Route index element={<Home />} />

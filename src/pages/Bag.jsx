@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import EmptyState from '../components/Hanger'
 import { Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useStore } from '../lib/store'
@@ -63,9 +64,7 @@ Please confirm availability and send the payment details.`
 
   if (!bag.length) return (
     <div className="wrap section narrow center">
-      <h1 className="page-title">Your bag is empty</h1>
-      <p className="muted">Find a saree you love and it will wait here.</p>
-      <Link to="/shop" className="btn btn-primary">Shop sarees</Link>
+      <EmptyState title="Your bag is empty" text="This hanger is waiting for a saree. Find one you love and it will wait here." action="Shop sarees" />
     </div>
   )
 

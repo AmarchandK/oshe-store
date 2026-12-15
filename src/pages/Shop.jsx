@@ -2,9 +2,11 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { useProducts } from '../lib/store'
 import ProductCard from '../components/ProductCard'
+import EmptyState from '../components/Hanger'
+import { SkeletonGrid } from '../components/Loading'
 
 export default function Shop() {
-  const { products, loading, error } = useProducts()
+  const { products, loading, error, retry } = useProducts()
   const [params, setParams] = useSearchParams()
   const fabric = params.get('fabric') || ''
   const [q, setQ] = useState('')
@@ -47,10 +49,12 @@ export default function Shop() {
           <label className="check"><input type="checkbox" checked={inStock} onChange={(e) => setInStock(e.target.checked)} /> In stock only</label>
         </div>
       </div>
-      {loading && <p className="muted">Loading sarees…</p>}
-      {error && <p className="error">Could not load sarees. Please refresh.</p>}
-      {!loading && list.length === 0 && <p className="muted">No sarees match. Try another filter.</p>}
-      <div className="grid">{list.map((p) => <ProductCard key={p.id} p={p} />)}</div>
+      {loading ? <SkeletonGrid count={8} />
+        : error && !products.length ? <EmptyState title="Couldn't load sarees" text="Check your internet connection and try again." action="Try again" onAction={retry} />
+        : products.length === 0 ? <EmptyState title="The racks are empty right now" text="New sarees are being picked. Message us on WhatsApp to hear first." action="Back to home" to="/" />
+        : list.length === 0 ? <EmptyState title={q.trim() ? `No saree matches “${q.trim()}”` : inStock ? 'Everything here is sold out' : 'Nothing on this rack yet'} text="Try another fabric, or clear the filters." action="Clear filters" onAction={() => { setQ(''); setInStock(false); setParams({}) }} />
+        : <><p className="muted small result-count">{list.length} saree{list.length === 1 ? '' : 's'}</p>
+            <div className="grid">{list.map((p, i) => <ProductCard key={p.id} p={p} i={i} />)}</div></>}
     </div>
   )
 }

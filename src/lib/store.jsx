@@ -47,11 +47,32 @@ export function StoreProvider({ children }) {
 
 export const useStore = () => useContext(StoreContext)
 
+// Products are fetched once and shared between pages, so moving around the shop is instant.
+let productCache = null
+let productRequest = null
+function fetchProducts(force = false) {
+  if (force) productRequest = null
+  if (!productRequest) {
+    productRequest = supabase.from('products').select('*').eq('is_active', true).order('sort').order('created_at')
+      .then(({ data, error }) => {
+        if (error) { productRequest = null; throw error }
+        productCache = data || []
+        return productCache
+      })
+  }
+  return productRequest
+}
+
 export function useProducts() {
-  const [state, setState] = useState({ loading: true, products: [], error: null })
-  useEffect(() => {
-    supabase.from('products').select('*').eq('is_active', true).order('sort').order('created_at')
-      .then(({ data, error }) => setState({ loading: false, products: data || [], error }))
-  }, [])
-  return state
+  const [state, setState] = useState(() => productCache
+    ? { loading: false, products: productCache, error: null }
+    : { loading: true, products: [], error: null })
+  const load = (force) => {
+    setState((s) => ({ ...s, loading: !productCache || force, error: null }))
+    fetchProducts(force)
+      .then((products) => setState({ loading: false, products, error: null }))
+      .catch((error) => setState({ loading: false, products: productCache || [], error }))
+  }
+  useEffect(() => { load(false) }, [])
+  return { ...state, retry: () => load(true) }
 }

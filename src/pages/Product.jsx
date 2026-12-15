@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react'
+import EmptyState from '../components/Hanger'
+import { SkeletonProduct, FadeImg } from '../components/Loading'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { useStore } from '../lib/store'
@@ -20,8 +22,8 @@ export default function Product() {
       .then(({ data }) => { setP(data); setState(data ? 'ok' : 'missing') })
   }, [code])
 
-  if (state === 'loading') return <div className="wrap section"><p className="muted">Loading…</p></div>
-  if (state === 'missing') return <div className="wrap section"><h1 className="page-title">Saree not found</h1><p><Link to="/shop" className="link">Back to the shop</Link></p></div>
+  if (state === 'loading') return <SkeletonProduct />
+  if (state === 'missing') return <div className="wrap section"><EmptyState title="This saree has left the rack" text="It may have been sold or the code may be wrong. Have a look at what's hanging now." action="Back to the shop" /></div>
 
   const soldOut = p.stock <= 0
   const inBag = bag.find((i) => i.code === p.code)
@@ -32,7 +34,7 @@ export default function Product() {
   return (
     <div className="wrap section product">
       <div className="gallery">
-        <div className="gallery-main"><img src={imageUrl(p.images?.[img])} alt={`${p.name}, photo ${img + 1}`} /></div>
+        <div className="gallery-main"><FadeImg key={img} src={imageUrl(p.images?.[img])} alt={`${p.name}, photo ${img + 1}`} /></div>
         {p.images?.length > 1 && (
           <div className="thumbs">
             {p.images.map((src, i) => (

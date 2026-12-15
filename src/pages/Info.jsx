@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import EmptyState from '../components/Hanger'
 import { useStore } from '../lib/store'
 import { rupees, waLink } from '../lib/format'
 
@@ -104,5 +105,5 @@ export function Contact() {
 }
 
 export function NotFound() {
-  return <Page title="Page not found"><p><Link to="/" className="link">Go to the home page</Link></p></Page>
+  return <div className="wrap section"><EmptyState title="This page is an empty hanger" text="The link may be old or mistyped." action="Go to the home page" to="/" /></div>
 }
