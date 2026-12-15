@@ -2,8 +2,8 @@
 // New elements (e.g. products that load later) are picked up automatically.
 export function startReveal() {
   if (typeof window === 'undefined') return
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  if (reduce || !('IntersectionObserver' in window)) {
+  // With "Reduce motion" on, items still fade in, but without sliding (see styles.css).
+  if (!('IntersectionObserver' in window)) {
     document.documentElement.classList.add('no-reveal')
     return
   }
