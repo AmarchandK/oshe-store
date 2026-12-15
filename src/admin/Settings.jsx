@@ -27,6 +27,7 @@ export default function Settings() {
           <label>Delivery inside Kerala (₹)<input type="number" min="0" value={f.delivery_kerala} onChange={set('delivery_kerala', true)} /></label>
           <label>Delivery rest of India (₹)<input type="number" min="0" value={f.delivery_india} onChange={set('delivery_india', true)} /></label>
         </div>
+        <p className="small muted">Set both delivery charges to 0 for free shipping on every order. The shop's texts change to “Free shipping all over India” automatically.</p>
         <label>Free delivery above (₹)<input type="number" min="0" value={f.free_above} onChange={set('free_above', true)} /></label>
         <label>Announcement bar (top of the shop; leave empty to hide)<input value={f.announcement || ''} onChange={set('announcement')} /></label>
         <h2 style={{ marginTop: 8 }}>Contact us page</h2>

@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
-import { useProducts } from '../lib/store'
+import { useProducts, useStore } from '../lib/store'
 import ProductCard from '../components/ProductCard'
 import { imageUrl, rupees } from '../lib/format'
 import { LoomIcon, TruckIcon, ShieldIcon, WhatsAppIcon } from '../components/Icons'
 
 export default function Home() {
   const { products, loading } = useProducts()
+  const { settings, freeDelivery } = useStore()
   const featured = products.filter((p) => p.featured).slice(0, 8)
   const fabrics = [...new Set(products.map((p) => p.fabric))].map((f) => {
     const list = products.filter((p) => p.fabric === f)
@@ -66,7 +67,7 @@ export default function Home() {
 
       <section className="wrap section why">
         <div><LoomIcon /><p><b>Handloom weaves</b><br />Breathable cotton and silk-cotton, made for Kerala weather.</p></div>
-        <div><TruckIcon /><p><b>Ships all over India</b><br />Free delivery on orders above ₹2,999.</p></div>
+        <div><TruckIcon /><p><b>Ships all over India</b><br />{freeDelivery ? 'Free shipping on every order, all over India.' : `Free delivery on orders above ${rupees(settings.free_above)}.`}</p></div>
         <div><ShieldIcon /><p><b>Damage? We exchange</b><br />Free exchange with an unboxing video.</p></div>
         <div><WhatsAppIcon /><p><b>Real people on WhatsApp</b><br />Ask about colour, drape or blouse.</p></div>
       </section>

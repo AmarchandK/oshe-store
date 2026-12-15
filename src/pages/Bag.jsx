@@ -6,7 +6,7 @@ import { imageUrl, rupees, STATES, waLink } from '../lib/format'
 import { WhatsAppIcon } from '../components/Icons'
 
 export default function Bag() {
-  const { bag, setQty, remove, clear, deliveryFor, settings } = useStore()
+  const { bag, setQty, remove, clear, deliveryFor, settings, freeDelivery } = useStore()
   const [form, setForm] = useState({ name: '', phone: '', state: 'Kerala', city: '', pincode: '', address: '' })
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
@@ -105,8 +105,8 @@ Please confirm availability and send the payment details.`
         <label>Address <span className="muted small">(optional now)</span><textarea rows={2} maxLength={400} value={form.address} onChange={set('address')} autoComplete="street-address" /></label>
         <div className="totals">
           <p><span>Subtotal</span><span>{rupees(subtotal)}</span></p>
-          <p><span>Delivery ({/^kerala/i.test(form.state) ? 'Kerala' : 'India'})</span><span>{delivery ? rupees(delivery) : 'Free'}</span></p>
-          {subtotal < settings.free_above && <p className="muted small">Add {rupees(settings.free_above - subtotal)} more for free delivery.</p>}
+          <p><span>{freeDelivery ? 'Delivery (all India)' : `Delivery (${/^kerala/i.test(form.state) ? 'Kerala' : 'India'})`}</span><span>{delivery ? rupees(delivery) : 'Free'}</span></p>
+          {!freeDelivery && subtotal < settings.free_above && <p className="muted small">Add {rupees(settings.free_above - subtotal)} more for free delivery.</p>}
           <p className="grand"><span>Total</span><span>{rupees(subtotal + delivery)}</span></p>
         </div>
         {err && <p className="error" role="alert">{err}</p>}

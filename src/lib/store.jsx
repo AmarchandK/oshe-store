@@ -4,7 +4,7 @@ import { supabase } from './supabase'
 const StoreContext = createContext(null)
 const BAG_KEY = 'oshe-bag-v1'
 
-const DEFAULT_SETTINGS = { whatsapp_number: '', upi_id: '', delivery_kerala: 79, delivery_india: 99, free_above: 2999, announcement: '', instagram: '', contact_name: '', contact_email: '', contact_phone: '', business_address: '', business_hours: '' }
+const DEFAULT_SETTINGS = { whatsapp_number: '', upi_id: '', delivery_kerala: 0, delivery_india: 0, free_above: 2999, announcement: '', instagram: '', contact_name: '', contact_email: '', contact_phone: '', business_address: '', business_hours: '' }
 
 export function StoreProvider({ children }) {
   const [settings, setSettings] = useState(DEFAULT_SETTINGS)
@@ -34,6 +34,8 @@ export function StoreProvider({ children }) {
     setQty(code, qty) { setBag((b) => b.map((i) => i.code === code ? { ...i, qty: Math.max(1, Math.min(qty, 10)) } : i)) },
     remove(code) { setBag((b) => b.filter((i) => i.code !== code)) },
     clear() { setBag([]) },
+    // Both delivery charges set to 0 in admin = free delivery everywhere.
+    freeDelivery: !Number(settings.delivery_kerala) && !Number(settings.delivery_india),
     deliveryFor(state, subtotal) {
       if (subtotal >= settings.free_above) return 0
       return /^kerala/i.test(state || '') ? settings.delivery_kerala : settings.delivery_india

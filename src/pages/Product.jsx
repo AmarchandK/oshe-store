@@ -8,7 +8,7 @@ import { WhatsAppIcon } from '../components/Icons'
 export default function Product() {
   const { code } = useParams()
   const nav = useNavigate()
-  const { add, settings, bag } = useStore()
+  const { add, settings, bag, freeDelivery } = useStore()
   const [p, setP] = useState(null)
   const [state, setState] = useState('loading')
   const [img, setImg] = useState(0)
@@ -47,7 +47,7 @@ export default function Product() {
         <p className="eyebrow">{p.fabric}</p>
         <h1>{p.name}</h1>
         <p className="pcode">Code: <b>{p.code}</b></p>
-        <p className="pprice">{rupees(p.price)} {p.compare_price > p.price && <s>{rupees(p.compare_price)}</s>}<span className="muted small"> incl. GST · delivery added at checkout</span></p>
+        <p className="pprice">{rupees(p.price)} {p.compare_price > p.price && <s>{rupees(p.compare_price)}</s>}<span className="muted small"> incl. GST · {freeDelivery ? 'free shipping all over India' : 'delivery added at checkout'}</span></p>
         <p className={'stock ' + (soldOut ? 'out' : p.stock === 1 ? 'low' : 'in')}>
           {soldOut ? 'Sold out' : p.stock === 1 ? 'Only 1 left' : 'In stock'}
         </p>
@@ -71,7 +71,7 @@ export default function Product() {
         </dl>
         {p.description && <p className="pdesc">{p.description}</p>}
         <div className="note">
-          <p><b>Delivery:</b> ships in 1–2 days. ₹{settings.delivery_kerala} in Kerala, ₹{settings.delivery_india} elsewhere, free above {rupees(settings.free_above)}.</p>
+          <p><b>Delivery:</b> ships in 1–2 days. {freeDelivery ? 'Free shipping all over India, no extra charge at checkout.' : `${rupees(settings.delivery_kerala)} in Kerala, ${rupees(settings.delivery_india)} elsewhere, free above ${rupees(settings.free_above)}.`}</p>
           <p><b>Care:</b> first wash dry-clean or cold hand wash, dry in shade. Handloom colours may vary slightly from photos.</p>
           <p><Link to="/returns" className="link">Exchange &amp; returns policy</Link></p>
         </div>

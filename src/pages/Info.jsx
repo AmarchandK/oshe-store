@@ -34,13 +34,13 @@ export function HowToOrder() {
 }
 
 export function Shipping() {
-  const { settings } = useStore()
+  const { settings, freeDelivery } = useStore()
   return (
     <Page title="Shipping policy">
       <ul>
         <li>We pack and ship within 1–2 working days of payment.</li>
         <li>Delivery usually takes 3–7 days depending on your location.</li>
-        <li>Delivery charge: {rupees(settings.delivery_kerala)} within Kerala, {rupees(settings.delivery_india)} for the rest of India. Free on orders above {rupees(settings.free_above)}.</li>
+        <li>{freeDelivery ? <><b>Free shipping all over India</b> on every order. No delivery charge is added at checkout.</> : <>Delivery charge: {rupees(settings.delivery_kerala)} within Kerala, {rupees(settings.delivery_india)} for the rest of India. Free on orders above {rupees(settings.free_above)}.</>}</li>
         <li>Tracking details are shared on WhatsApp once the parcel is booked.</li>
         <li>For delivery outside India, message us on WhatsApp for a quote.</li>
       </ul>
@@ -75,7 +75,7 @@ export function Privacy() {
 export function Terms() {
   return (
     <Page title="Terms">
-      <p>Prices are in Indian rupees and include GST. Delivery is charged separately as shown in your bag.</p>
+      <p>Prices are in Indian rupees and include GST. Any delivery charge is shown in your bag before you order.</p>
       <p>An order is confirmed only after we confirm stock on WhatsApp and receive payment. If a saree sells out before payment, we will tell you and you pay nothing.</p>
       <p>Exchange and returns follow our <Link to="/returns" className="link">exchange &amp; returns policy</Link>.</p>
     </Page>
